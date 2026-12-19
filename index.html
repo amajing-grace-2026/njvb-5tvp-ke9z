@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tes IQ: 20 Soal Logika, Angka, Kata, dan Hitungan</title>
+<meta name="description" content="Tes IQ 20 soal berbahasa Indonesia. Skormu dihitung, lalu muncul gaya berpikirmu dan penjelasan untuk setiap soal.">
+<meta name="theme-color" content="#6366f1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --txt:#1f2937; --mut:#6b7280; --garis:#e5e7eb; --biru:#6366f1; --oranye:#f97316; --bg:#ffffff; --kartu:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:var(--bg); line-height:1.6; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; font-weight: 600; }
+  h2 { font-size: 18px; margin: 20px 0 8px; font-weight: 600; }
+  h3 { font-size: 16px; margin: 12px 0 4px; }
+  p { margin: 8px 0; }
+  .mut { color: var(--mut); font-size: 14px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .btn { display:inline-block; border:1px solid var(--garis); background:#fff; color:var(--txt); border-radius:10px; padding:10px 16px; font-size:15px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .btn.utama { background: var(--biru); border-color: var(--biru); color:#fff; font-weight:600; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .masukan { border:1px solid var(--garis); border-radius:10px; padding:9px 12px; font-size:15px; font-family:inherit; width:100%; max-width:220px; }
+  .opsi { display:grid; gap:8px; margin-top:12px; }
+  .opsi button { text-align:left; border:1px solid var(--garis); background:#fff; border-radius:10px; padding:12px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--txt); }
+  .opsi button:hover { border-color: var(--biru); }
+  .opsi button.pilih { border:2px solid var(--biru); background:#eef2ff; }
+  .progres { height: 8px; background: var(--garis); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .progres i { display:block; height:100%; background: var(--biru); width:0; transition: width .2s; }
+  .bar { height: 10px; background: var(--garis); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar i { display:block; height:100%; }
+  .baris { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .nav { display:flex; justify-content:space-between; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .sembunyi { display:none !important; }
+  .area-baris { padding: 10px 0; border-bottom: 1px solid var(--garis); }
+  .area-baris:last-child { border-bottom: 0; }
+  .area-baris .judul { display:flex; justify-content:space-between; gap:8px; font-weight:600; flex-wrap:wrap; }
+  .tips { margin: 6px 0 0 18px; padding:0; }
+  .tips li { margin: 4px 0; }
+  .analisa { padding: 12px 0; border-bottom: 1px solid var(--garis); }
+  .analisa:last-child { border-bottom: 0; }
+  .lencana { display:inline-block; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:middle; color:#fff; }
+  .lencana.benar { background:#10b981; }
+  .lencana.salah { background:#ef4444; }
+  .pilihan { font-size:14px; color:var(--txt); margin:4px 0; }
+  .catatan { font-size:14px; color:var(--txt); background:#fff; border-left:3px solid var(--biru); padding:8px 12px; margin:6px 0 0; border-radius:0 8px 8px 0; }
+  .ringkas { font-size:16px; }
+  .share { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; font-weight:600; text-decoration:none; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .slide img { width:100%; height:auto; display:block; border-radius:12px; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:10px; }
+  .dots button { width:10px; height:10px; border-radius:50%; border:0; padding:0; background:#cbd5e1; cursor:pointer; }
+  .dots button.on { background:var(--biru); }
+  .skor { font-size:56px; font-weight:700; line-height:1.1; color:var(--biru); }
+  .gaya { font-size:30px; font-weight:700; line-height:1.2; }
+  footer { border-top: 1px solid var(--garis); margin-top: 32px; padding-top: 16px; padding-bottom: 32px; font-size: 14px; color: var(--mut); }
+  footer a { color: var(--biru); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--txt); color:#fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tes IQ kamu</h1>
+  <p class="mut">20 soal dari empat bidang: pola angka, kata dan analogi, penalaran logika, serta hitungan dan ruang. Kerjakan dengan tenang, tanpa kertas coret-coretan dulu.</p>
+</header>
+
+<main>
+  <!-- layar awal -->
+  <section id="mulai" class="kartu">
+    <p>Setiap soal punya satu jawaban benar. Setelah selesai, kamu akan melihat:</p>
+    <ul class="tips">
+      <li>Estimasi skor IQ dan kategorinya</li>
+      <li>Gaya berpikirmu (kepribadian cara berpikir)</li>
+      <li>Penjelasan untuk setiap soal, termasuk cara berpikir yang benar</li>
+    </ul>
+    <p class="mut">Ini tes latihan untuk hiburan dan refleksi. Bukan pengukuran IQ resmi. Data jawabanmu hanya disimpan di perangkat ini, tidak dikirim ke server.</p>
+    <div class="nav">
+      <button class="btn utama" id="btnMulai">Mulai tes</button>
+    </div>
+    <div class="nav" style="margin-top:8px">
+      <input class="masukan" id="kodeCepat" type="text" autocomplete="off" placeholder="Kode lewati ke hasil">
+      <button class="btn" id="btnKode">Buka hasil</button>
+    </div>
+  </section>
+  <div class="kartu" style="padding:10px"><div class="carousel" id="kar1"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+  <!-- layar soal -->
+  <section id="soal" class="sembunyi">
+    <div class="baris"><span class="mut" id="infoSoal"></span><span class="mut" id="infoArea"></span></div>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <div class="kartu">
+      <p id="teksSoal" style="font-size:17px;font-weight:600;margin:0"></p>
+      <div class="opsi" id="opsi"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">← Sebelumnya</button>
+      <button class="btn utama" id="btnNext" disabled>Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- layar hasil -->
+  <section id="hasil" class="sembunyi">
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Estimasi skor IQ kamu</div>
+      <div class="skor" id="skorIq"></div>
+      <div class="mut" id="benarTeks"></div>
+      <p class="ringkas" id="kategoriIq"></p>
+      <p class="mut" style="font-size:13px">Ini estimasi dari jumlah jawaban benar untuk latihan, bukan hasil tes resmi.</p>
+    </div>
+
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Gaya berpikirmu</div>
+      <div class="gaya" id="gayaUtama"></div>
+      <p class="ringkas" id="ringkasGaya"></p>
+      <div class="mut" id="pendampingTeks"></div>
+    </div>
+
+    <h2>Kekuatan di tiap bidang</h2>
+    <div class="kartu" id="daftarArea"></div>
+
+    <h2>Tentang gaya berpikirmu</h2>
+    <div class="kartu" id="detailGaya"></div>
+
+    <h2>Analisa tiap soal</h2>
+    <p class="mut">Di bawah ini setiap soal dijelaskan dengan langkah sederhana. Jawaban yang salah bukan masalah. Dari penjelasan ini kamu bisa melihat cara berpikir yang benar.</p>
+    <div class="kartu" id="analisa"></div>
+
+    <div class="kartu" style="text-align:center">
+      <b>Ajak teman mencoba tes ini</b>
+      <div class="share">
+        <button class="btn utama" id="btnShare">📤 Bagikan</button>
+        <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn" id="btnSalinLink">Salin link</button>
+      </div>
+    </div>
+
+    <div class="kartu" style="padding:10px"><div class="carousel" id="kar2"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+    <div class="nav">
+      <button class="btn" id="btnUlang">Ulangi tes</button>
+      <button class="btn" id="btnSalin">Salin hasil</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <b>Amajing Labs</b>.</p>
+  <p>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> ·
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </p>
+  <p>Tes ini adalah alat latihan dan hiburan. Bukan pengukuran IQ resmi dan bukan diagnosis psikologis.</p>
+</footer>
+<div id="toast" class="sembunyi"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- bidang ----------
+  // P = Pola angka, K = Kata & analogi, L = Penalaran logika, H = Hitungan & ruang
+  var BIDANG = {
+    P: { nama: 'Pemikir Pola', bidang: 'Pola angka', warna: '#6366f1',
+      ringkas: 'Kamu cepat menangkap aturan dan urutan angka. Kamu suka mencari pola yang tersembunyi.',
+      kuat: 'Cepat melihat keteraturan dalam deret angka dan data. Kamu bisa menebak aturan dari beberapa contoh.',
+      perlu: 'Kadang terlalu fokus mencari pola sampai lupa memeriksa hal yang sederhana.',
+      tips: ['Saat ada deret angka, cari selisih atau hasil kali antar angka dulu.', 'Latih pola di kehidupan sehari-hari, misalnya jadwal atau kenaikan harga.', 'Periksa jawaban dengan mengulang aturan dari angka pertama.'] },
+    K: { nama: 'Penjelas Kata', bidang: 'Kata & analogi', warna: '#f59e0b',
+      ringkas: 'Kamu pandai memahami makna kata dan hubungan antara dua benda atau kejadian.',
+      kuat: 'Mudah menemukan hubungan antar kata, sinonim, dan pasangan yang sejenis.',
+      perlu: 'Kadang cepat menebak arti tanpa mengecek hubungan yang tepat.',
+      tips: ['Saat ada analogi, tanyakan dulu: "apa hubungan pasangan pertama?"', 'Baca kamus kecil atau sinonim setiap hari, satu kata saja.', 'Bandingkan pilihanmu dengan kalimat contoh.'] },
+    L: { nama: 'Penalar Logis', bidang: 'Penalaran logika', warna: '#10b981',
+      ringkas: 'Kamu teliti membaca informasi dan menarik kesimpulan yang sesuai dengan aturan yang diberikan.',
+      kuat: 'Bisa membedakan kesimpulan yang pasti benar dengan yang hanya mungkin benar.',
+      perlu: 'Kadang menambahkan informasi yang tidak ada dalam soal, sehingga kesimpulannya terlalu jauh.',
+      tips: ['Tulis informasi dalam soal dengan kalimatmu sendiri, satu per baris.', 'Latih membedakan "pasti" dengan "mungkin".', 'Jangan menambah fakta yang tidak tertulis di soal.'] },
+    H: { nama: 'Perencana Hitung', bidang: 'Hitungan & ruang', warna: '#ef4444',
+      ringkas: 'Kamu nyaman dengan hitungan, perbandingan, dan membayangkan bentuk atau susunan benda.',
+      kuat: 'Teliti saat menghitung dan terbiasa mencari cara tercepat menyelesaikan soal.',
+      perlu: 'Kadang terburu-buru saat hitungannya terlihat mudah, sehingga salah di langkah kecil.',
+      tips: ['Tulis langkah hitungan satu per satu, jangan dihitung dalam kepala saja.', 'Latih membayangkan bentuk benda dari sudut yang berbeda.', 'Cek ulang hasil dengan memasukkan angka ke soal awal.'] }
+  };
+  var URUT_BIDANG = ['P', 'K', 'L', 'H'];
+
+  // ---------- 20 soal ----------
+  // t = teks soal, o = pilihan, a = nomor pilihan yang benar (mulai 0), k = bidang, p = penjelasan
+  var SOAL = [
+    { t: 'Lanjutkan pola angka berikut: 2, 4, 8, 16, …', o: ['24', '30', '32', '36'], a: 2, k: 'P',
+      p: 'Setiap angka dikali 2. Dari 2 ke 4 (×2), 4 ke 8 (×2), 8 ke 16 (×2). Jadi 16 × 2 = 32.' },
+    { t: 'Lanjutkan pola: 3, 6, 11, 18, 27, …', o: ['34', '36', '38', '45'], a: 2, k: 'P',
+      p: 'Lihat selisih antar angka: 3, 5, 7, 9. Selisihnya naik 2 setiap langkah, jadi selisih berikutnya 11. Maka 27 + 11 = 38.' },
+    { t: 'Lanjutkan pola: 1, 1, 2, 3, 5, 8, …', o: ['13', '11', '15', '12'], a: 0, k: 'P',
+      p: 'Ini deret Fibonacci. Setiap angka adalah hasil penjumlahan dua angka sebelumnya. 5 + 8 = 13.' },
+    { t: 'Lanjutkan pola: 100, 92, 84, 76, …', o: ['70', '68', '66', '72'], a: 1, k: 'P',
+      p: 'Angka turun 8 setiap langkah (100 → 92 → 84 → 76). Maka 76 − 8 = 68.' },
+    { t: 'Lanjutkan pola: 5, 10, 20, 40, …', o: ['60', '70', '80', '90'], a: 2, k: 'P',
+      p: 'Setiap angka dikali 2. Dari 5 ke 10, lalu 20, lalu 40. Maka 40 × 2 = 80.' },
+
+    { t: 'Dokter : Rumah sakit = Guru : …', o: ['Murid', 'Sekolah', 'Buku', 'Kelas'], a: 1, k: 'K',
+      p: 'Dokter bekerja di rumah sakit. Guru bekerja di sekolah. Pasangannya adalah orang dan tempat kerjanya.' },
+    { t: 'Kaki : Sepatu = Tangan : …', o: ['Jari', 'Gelang', 'Sarung tangan', 'Kuku'], a: 2, k: 'K',
+      p: 'Sepatu dipakai di kaki. Sarung tangan dipakai di tangan. Pasangannya adalah bagian tubuh dan benda yang dipakai di situ.' },
+    { t: 'Mata : Melihat = Telinga : …', o: ['Suara', 'Mendengar', 'Bunyi', 'Telinga'], a: 1, k: 'K',
+      p: 'Mata dipakai untuk melihat. Telinga dipakai untuk mendengar. Pasangannya adalah anggota tubuh dan fungsinya.' },
+    { t: 'Buku : Membaca = Piano : …', o: ['Nada', 'Musik', 'Memainkan', 'Tuts'], a: 2, k: 'K',
+      p: 'Buku dipakai dengan cara dibaca. Piano dipakai dengan cara dimainkan. Pasangannya adalah benda dan cara memakainya.' },
+    { t: 'Hujan : Basah = Api : …', o: ['Asap', 'Panas', 'Abu', 'Merah'], a: 1, k: 'K',
+      p: 'Hujan membuat sesuatu menjadi basah. Api membuat sesuatu menjadi panas. Pasangannya adalah sebab dan akibat yang khas.' },
+
+    { t: 'Semua siswa kelas 6 ikut lomba. Dina ikut lomba. Kesimpulan yang paling tepat adalah…', o: ['Dina pasti siswa kelas 6', 'Dina pasti bukan siswa kelas 6', 'Tidak bisa disimpulkan dari informasi ini', 'Dina pasti tidak ikut lomba'], a: 2, k: 'L',
+      p: 'Semua siswa kelas 6 ikut lomba, tetapi tidak semua peserta lomba adalah siswa kelas 6. Dina bisa saja dari kelas lain yang juga ikut lomba.' },
+    { t: 'Ani lebih tinggi dari Budi. Budi lebih tinggi dari Cici. Siapa yang paling pendek?', o: ['Ani', 'Budi', 'Cici', 'Tidak bisa diketahui'], a: 2, k: 'L',
+      p: 'Urutan dari yang tertinggi: Ani, lalu Budi, lalu Cici. Yang paling bawah atau paling pendek adalah Cici.' },
+    { t: 'Jika hujan, maka jalan basah. Ternyata jalan tidak basah. Kesimpulan yang tepat adalah…', o: ['Pasti hujan', 'Pasti tidak hujan', 'Hujan sedang deras', 'Tidak bisa disimpulkan'], a: 1, k: 'L',
+      p: 'Aturannya: kalau hujan, pasti jalan basah. Karena jalan tidak basah, berarti tidak ada hujan. Cara berpikir ini disebut membalik aturan dengan benar.' },
+    { t: 'Di kelas ada 30 siswa. 18 siswa suka Matematika, 15 siswa suka Bahasa, dan 5 siswa tidak suka keduanya. Berapa siswa yang suka keduanya?', o: ['3', '5', '8', '10'], a: 2, k: 'L',
+      p: 'Siswa yang suka minimal satu pelajaran: 30 − 5 = 25. Jika dijumlah 18 + 15 = 33. Kelebihan 33 − 25 = 8 adalah siswa yang dihitung dua kali. Jadi ada 8 siswa yang suka keduanya.' },
+
+    { t: 'Harga 3 buku adalah Rp45.000. Berapa harga 5 buku dengan harga per buku yang sama?', o: ['Rp60.000', 'Rp75.000', 'Rp80.000', 'Rp90.000'], a: 1, k: 'H',
+      p: 'Harga 1 buku = 45.000 ÷ 3 = 15.000. Harga 5 buku = 5 × 15.000 = 75.000.' },
+    { t: '4 pekerja menyelesaikan sebuah proyek dalam 12 hari. Jika ada 6 pekerja dengan kecepatan yang sama, berapa hari proyek itu selesai?', o: ['6', '8', '9', '10'], a: 1, k: 'H',
+      p: 'Total kerja = 4 × 12 = 48 orang-hari. Dibagi 6 pekerja: 48 ÷ 6 = 8 hari.' },
+    { t: 'Lanjutkan pola: 1, 3, 6, 10, …', o: ['13', '14', '15', '16'], a: 2, k: 'H',
+      p: 'Selisih antar angka: 2, 3, 4. Selisih berikutnya adalah 5. Maka 10 + 5 = 15. Ini disebut deret bilangan segitiga.' },
+
+    { t: 'Manakah yang berbeda dari kelompoknya?', o: ['Apel', 'Jeruk', 'Mangga', 'Wortel'], a: 3, k: 'K',
+      p: 'Apel, jeruk, dan mangga adalah buah. Wortel adalah sayuran. Cari yang tidak sejenis dengan yang lain.' },
+    { t: 'Sinonim (arti yang sama) dari kata "cermat" adalah…', o: ['Teliti', 'Ceroboh', 'Lalai', 'Acuh'], a: 0, k: 'K',
+      p: 'Cermat berarti hati-hati dan teliti. Ceroboh, lalai, dan acuh justru berarti kebalikannya.' },
+
+    { t: 'Sebuah kubus besar dicat merah di semua sisinya, lalu dipotong menjadi 27 kubus kecil (3 × 3 × 3). Berapa kubus kecil yang hanya punya satu sisi merah?', o: ['0', '6', '8', '12'], a: 1, k: 'H',
+      p: 'Kubus di pojok punya 3 sisi merah. Kubus di rusuk (tepi) punya 2 sisi merah. Kubus di tengah setiap sisi besar punya 1 sisi merah, dan jumlahnya ada 6.' }
+  ];
+  var KODE_CEPAT = 'LANGSUNG';
+  var SIMPAN = 'tesIq.v1';
+  var NAMA_LABEL = ['a', 'b', 'c', 'd'];
+
+  // ---------- util ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tampil(id, ya) { $(id).classList.toggle('sembunyi', !ya); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('sembunyi'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add('sembunyi'); }, 2200); }
+  function simpanJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ambilJSON(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+
+  // ---------- keadaan ----------
+  // jawab[n] berisi nomor pilihan (0-3) atau null
+  var jawab = new Array(SOAL.length).fill(null), i = 0;
+
+  // ---------- hitung ----------
+  function hitung() {
+    var benar = 0;
+    var per = {};
+    URUT_BIDANG.forEach(function (k) { per[k] = { benar: 0, total: 0, persen: 0 }; });
+    SOAL.forEach(function (s, n) {
+      per[s.k].total++;
+      if (jawab[n] != null && jawab[n] === s.a) { benar++; per[s.k].benar++; }
+    });
+    URUT_BIDANG.forEach(function (k) { per[k].persen = Math.round(per[k].benar / per[k].total * 100); });
+    // estimasi skor: 70 + 3 per jawaban benar (0 benar = 70, 20 benar = 130)
+    var iq = 70 + benar * 3;
+    var urut = URUT_BIDANG.slice().sort(function (a, b) { return per[b].persen - per[a].persen || URUT_BIDANG.indexOf(a) - URUT_BIDANG.indexOf(b); });
+    var teratas = per[urut[0]].persen;
+    var seri = urut.filter(function (k) { return per[k].persen === teratas; });
+    return { benar: benar, iq: iq, per: per, urut: urut, seri: seri };
+  }
+
+  function kategoriIq(iq) {
+    if (iq >= 120) return 'Di atas rata-rata, kemampuan logika dan penalarannya tinggi.';
+    if (iq >= 110) return 'Di atas rata-rata, kamu cepat memahami pola dan aturan.';
+    if (iq >= 90) return 'Rata-rata, kemampuanmu sesuai dengan kebanyakan orang.';
+    return 'Di bawah rata-rata untuk tes ini. Latihan rutin biasanya membantu sekali.';
+  }
+
+  // ---------- layar soal ----------
+  function tampilSoal() {
+    var s = SOAL[i];
+    $('infoSoal').textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length;
+    $('infoArea').textContent = BIDANG[s.k].bidang;
+    $('isiProgres').style.width = ((i + (jawab[i] == null ? 0 : 1)) / SOAL.length * 100) + '%';
+    $('teksSoal').textContent = s.t;
+    var box = $('opsi'); box.innerHTML = '';
+    s.o.forEach(function (teks, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = NAMA_LABEL[k] + ') ' + teks;
+      if (jawab[i] === k) b.className = 'pilih';
+      b.onclick = function () { jawab[i] = k; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); };
+      box.appendChild(b);
+    });
+    $('btnPrev').disabled = i === 0;
+    $('btnNext').disabled = jawab[i] == null;
+    $('btnNext').textContent = i === SOAL.length - 1 ? 'Lihat hasil' : 'Berikutnya →';
+  }
+
+  function mulai(lanjut) {
+    if (!lanjut) { jawab = new Array(SOAL.length).fill(null); i = 0; }
+    tampil('mulai', false); tampil('hasil', false); tampil('soal', true);
+    tampilSoal();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnMulai').onclick = function () { mulai(false); };
+  $('btnPrev').onclick = function () { if (i > 0) { i--; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); } };
+  $('btnNext').onclick = function () {
+    if (jawab[i] == null) return;
+    if (i < SOAL.length - 1) { i++; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); }
+    else tampilHasil();
+  };
+
+  // kode cepat: isi jawaban acak lalu langsung ke hasil (untuk melihat tampilan hasil)
+  $('btnKode').onclick = function () {
+    if ($('kodeCepat').value.trim().toUpperCase() !== KODE_CEPAT) return toast('Kode tidak dikenal.');
+    jawab = SOAL.map(function () { return Math.floor(Math.random() * 4); });
+    i = SOAL.length - 1;
+    simpanJSON(SIMPAN, { jawab: jawab, i: i });
+    tampilHasil();
+  };
+
+  // ---------- analisa per soal ----------
+  function tampilAnalisa() {
+    var html = '';
+    SOAL.forEach(function (s, n) {
+      var pilih = jawab[n];
+      var benar = pilih === s.a;
+      var teksPilih = pilih == null ? '(tidak dijawab)' : NAMA_LABEL[pilih] + ') ' + s.o[pilih];
+      var b = BIDANG[s.k];
+      html += '<div class="analisa"><b>Soal ' + (n + 1) + '</b>' +
+        '<span class="lencana" style="background:' + b.warna + '">' + esc(b.bidang) + '</span>' +
+        '<span class="lencana ' + (benar ? 'benar' : 'salah') + '">' + (benar ? 'Benar' : 'Salah') + '</span>' +
+        '<p class="mut" style="margin:6px 0 0">' + esc(s.t) + '</p>' +
+        '<p class="pilihan">Jawabanmu: <b>' + esc(teksPilih) + '</b></p>' +
+        (benar ? '' : '<p class="pilihan">Jawaban benar: <b>' + esc(NAMA_LABEL[s.a] + ') ' + s.o[s.a]) + '</b></p>') +
+        '<div class="catatan"><b>Cara berpikirnya:</b> ' + esc(s.p) + '</div></div>';
+    });
+    $('analisa').innerHTML = html;
+  }
+
+  // ---------- layar hasil ----------
+  function tampilHasil() {
+    var h = hitung();
+    simpanJSON(SIMPAN + '.hasil', { benar: h.benar, iq: h.iq, waktu: Date.now() });
+    tampil('soal', false); tampil('hasil', true);
+
+    $('skorIq').textContent = h.iq;
+    $('benarTeks').textContent = 'Jawaban benar: ' + h.benar + ' dari ' + SOAL.length;
+    $('kategoriIq').textContent = kategoriIq(h.iq);
+
+    var utama = BIDANG[h.urut[0]];
+    if (h.seri.length > 1) {
+      $('gayaUtama').textContent = h.seri.map(function (k) { return BIDANG[k].nama; }).join(' & ');
+      $('ringkasGaya').textContent = 'Kemampuanmu seimbang di beberapa bidang. Bagian berikut menunjukkan kekuatan tiap bidang.';
+      $('pendampingTeks').textContent = '';
+    } else {
+      $('gayaUtama').textContent = utama.nama;
+      $('ringkasGaya').textContent = utama.ringkas;
+      var kedua = h.urut[1];
+      $('pendampingTeks').textContent = h.per[kedua].persen < h.per[h.urut[0]].persen
+        ? 'Bidang pendamping: ' + BIDANG[kedua].nama + ' (' + h.per[kedua].persen + '%)'
+        : '';
+    }
+
+    // bar per bidang
+    var daftar = '';
+    URUT_BIDANG.forEach(function (k) {
+      var b = BIDANG[k], p = h.per[k];
+      daftar += '<div class="area-baris"><div class="judul"><span>' + esc(b.bidang) + '</span><span>' + p.benar + ' dari ' + p.total + ' benar · ' + p.persen + '%</span></div>' +
+        '<div class="bar"><i style="width:' + p.persen + '%;background:' + b.warna + '"></i></div></div>';
+    });
+    $('daftarArea').innerHTML = daftar;
+
+    // detail gaya utama (atau semua yang seri)
+    var tampilkan = h.seri.length > 1 ? h.seri : [h.urut[0]];
+    $('detailGaya').innerHTML = tampilkan.map(function (k) {
+      var b = BIDANG[k];
+      return '<h3 style="color:' + b.warna + '">' + esc(b.nama) + '</h3>' +
+        '<p><b>Kekuatanmu:</b> ' + esc(b.kuat) + '</p>' +
+        '<p><b>Yang perlu diperhatikan:</b> ' + esc(b.perlu) + '</p>' +
+        '<p><b>Tips latihan:</b></p><ul class="tips">' + b.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }).join('<hr style="border:0;border-top:1px solid var(--garis);margin:12px 0">');
+
+    tampilAnalisa();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnUlang').onclick = function () { if (confirm('Mulai tes dari awal? Jawaban sebelumnya akan dihapus.')) { localStorage.removeItem(SIMPAN); localStorage.removeItem(SIMPAN + '.hasil'); mulai(false); } };
+  $('btnSalin').onclick = function () {
+    var h = hitung();
+    var teks = 'Tes IQ: skor ' + h.iq + ' (' + h.benar + ' dari ' + SOAL.length + ' benar)\n' +
+      'Gaya berpikir: ' + h.seri.map(function (k) { return BIDANG[k].nama; }).join(' & ') + '\n' +
+      URUT_BIDANG.map(function (k) { return BIDANG[k].bidang + ': ' + h.per[k].persen + '%'; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Hasil disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  };
+
+  // ---------- mulai ----------
+  var tersimpan = ambilJSON(SIMPAN);
+  if (tersimpan && tersimpan.jawab) {
+    jawab = tersimpan.jawab; i = Math.min(tersimpan.i || 0, SOAL.length - 1);
+    if (jawab.every(function (x) { return x != null; }) && ambilJSON(SIMPAN + '.hasil')) { tampilHasil(); }
+    else if (jawab.some(function (x) { return x != null; })) { mulai(true); }
+  }
+
+  // ---------- banner berganti (carousel) ----------
+  // Pasangan gambar dan game sama dengan kuis Amajing Labs lain.
+  var GH = 'https://amajing-grace-2026.github.io/';
+  var SLIDES = [
+    { gambar: 'ads/a.jpg', url: GH + 'Gamebalap/', nama: 'Neon Rush' },
+    { gambar: 'ads/b.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/c.jpg', url: GH + 'ti35-1ipi-t3en/', nama: 'Toko Komputer' },
+    { gambar: 'ads/d.jpg', url: GH + 'wm9d-83sq-y1cx/', nama: 'Amajing Defender' },
+    { gambar: 'ads/e.jpg', url: GH + '5gcx-64k1-i1w1/', nama: 'Ojek Hujan' },
+    { gambar: 'ads/f.jpg', url: GH + 'dunia-awal/', nama: 'Dunia Awal' },
+    { gambar: 'ads/g.jpg', url: GH + 'ul8v-ddod-vdh3/', nama: 'Warung Kopi Naik Kelas' },
+    { gambar: 'ads/h.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/i.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/j.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/k.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal (semua game)' }
+  ];
+  var JEDA_MS = 3000;
+  function buatCarousel(el) {
+    var track = document.createElement('div'); track.className = 'track';
+    var dots = document.createElement('div'); dots.className = 'dots';
+    SLIDES.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'slide'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s.nama);
+      var img = document.createElement('img'); img.src = s.gambar; img.alt = s.nama;
+      a.appendChild(img); track.appendChild(a);
+    });
+    SLIDES.forEach(function (s, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Banner ' + (k + 1) + ': ' + s.nama);
+      b.onclick = function () { pindah(k, false); jeda(); };
+      dots.appendChild(b);
+    });
+    el.appendChild(track); el.appendChild(dots);
+    var idx = 0, timer = null;
+    function lebar() { return track.clientWidth || 1; }
+    function tandai() { Array.prototype.forEach.call(dots.children, function (b, j) { b.classList.toggle('on', j === idx); }); }
+    function pindah(k, instan) {
+      idx = k;
+      track.scrollTo({ left: k * lebar(), behavior: instan ? 'auto' : 'smooth' });
+      tandai();
+    }
+    function nyalakan() {
+      timer = setInterval(function () {
+        var next = (idx + 1) % SLIDES.length;
+        pindah(next, next === 0);
+      }, JEDA_MS);
+    }
+    function jeda() { clearInterval(timer); nyalakan(); }
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / lebar());
+      if (k !== idx && k >= 0 && k < SLIDES.length) { idx = k; tandai(); }
+    }, { passive: true });
+    track.addEventListener('pointerdown', jeda, { passive: true });
+    tandai(); nyalakan();
+  }
+  buatCarousel($('kar1'));
+  buatCarousel($('kar2'));
+
+  // ---------- bagikan ----------
+  var URL_SITUS = location.href.split('#')[0];
+  var TEKS_SHARE = 'Coba "Tes IQ" — 20 soal logika, angka, kata, dan hitungan. Ada estimasi skor dan penjelasan tiap soal. Coba juga yuk!';
+  function bagikan() {
+    if (navigator.share) {
+      navigator.share({ title: 'Tes IQ', text: TEKS_SHARE, url: URL_SITUS }).catch(function () {});
+    } else {
+      salinLink();
+    }
+  }
+  function salinLink() {
+    var teks = TEKS_SHARE + ' ' + URL_SITUS;
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Link dan teks disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  }
+  $('btnShare').onclick = bagikan;
+  $('btnSalinLink').onclick = salinLink;
+  $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent(TEKS_SHARE + ' ' + URL_SITUS);
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
