@@ -1,6 +1,6 @@
 // Service worker Tes IQ — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis.
-const CACHE = 'tes-iq-v6';
+const CACHE = 'tes-iq-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
